@@ -233,9 +233,12 @@ def download_one_job_once(p, job_id, url, output_path):
     try:
         print("Mở browser mới...")
 
+        is_headless = os.environ.get('PLAYWRIGHT_HEADLESS', 'true').lower() in ('true', '1') or not os.environ.get('DISPLAY')
         browser = p.chromium.launch(
-            headless=False,
+            headless=is_headless,
             args=[
+                "--no-sandbox",
+                "--disable-dev-shm-usage",
                 "--window-position=-32000,-32000",
                 "--window-size=800,600",
             ],

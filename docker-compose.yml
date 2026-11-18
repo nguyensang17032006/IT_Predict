@@ -1,0 +1,76 @@
+services:
+  # -------------------------------------------------------------
+  # 1. CRAWLER PIPELINE SERVICE (Clean Architecture - Port 8000)
+  # -------------------------------------------------------------
+  crawler-pipeline:
+    build:
+      context: .
+      dockerfile: crawler_pipeline/Dockerfile
+    container_name: careerpredict-crawler-pipeline
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PIPELINE_PORT=8000
+    volumes:
+      # Mount thư mục để dữ liệu cào được lưu trực tiếp vào máy host
+      - ./crawler_pipeline:/app/crawler_pipeline
+      - ./Itviet:/app/Itviet
+      - ./topcv:/app/topcv
+      - ./Vnwork:/app/Vnwork
+      - ./preprocessing_data:/app/preprocessing_data
+    networks:
+      - career-net
+
+  # -------------------------------------------------------------
+  # 2. WEB MONOLITH BACKEND (Flask API - Port 5000)
+  # -------------------------------------------------------------
+  web-backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: careerpredict-web-backend
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - FLASK_RUN_HOST=0.0.0.0
+      - FLASK_RUN_PORT=5000
+      - PIPELINE_URL=http://crawler-pipeline:8000
+    volumes:
+      - ./backend:/app/backend
+      - ./training:/app/training
+      - ./preprocessing_data:/app/preprocessing_data
+    depends_on:
+      - crawler-pipeline
+    networks:
+      - career-net
+
+  # -------------------------------------------------------------
+  # 3. WEB FRONTEND (React Vite - Port 5173)
+  # -------------------------------------------------------------
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: careerpredict-frontend
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_BACKEND_URL=http://web-backend:5000
+      - VITE_SUPABASE_URL=${VITE_SUPABASE_URL:-https://qnbexgnwzqunxgnfikfm.supabase.co}
+      - VITE_SUPABASE_ANON_KEY=${VITE_SUPABASE_ANON_KEY:-sb_publishable_2j-Bfpr8r2AOKatuleRaJA_rzZvk6SM}
+    volumes:
+      - ./frontend/src:/app/src
+    depends_on:
+      - web-backend
+    networks:
+      - career-net
+
+networks:
+  career-net:
+    driver: bridge
+

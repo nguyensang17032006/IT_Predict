@@ -26,6 +26,10 @@ WAIT_SECONDS = 35
 MAX_RETRIES = 3
 REQUEST_DELAY = 2
 
+# Thông tin tài khoản đăng nhập ITviec
+ITVIEC_EMAIL = os.environ.get('ITVIEC_EMAIL') or 'khanhdz1703@gmail.com'
+ITVIEC_PASSWORD = os.environ.get('ITVIEC_PASSWORD') or 'ITpredict2026@'  # Điền mật khẩu ITviec của bạn vào đây
+
 
 class LoginRequired(RuntimeError):
     pass
@@ -82,7 +86,15 @@ def skip_today(path):
 def make_driver():
     from selenium import webdriver
     options = webdriver.ChromeOptions()
+    options.add_argument('--headless=new')
+    options.add_argument('--no-sandbox')
+    options.add_argument('--disable-dev-shm-usage')
+    options.add_argument('--disable-gpu')
     options.add_argument('--window-size=1440,1000')
+    options.add_argument('--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36')
+    options.add_argument('--disable-blink-features=AutomationControlled')
+    options.add_experimental_option('excludeSwitches', ['enable-automation'])
+    options.add_experimental_option('useAutomationExtension', False)
     driver = webdriver.Chrome(options=options)
     try:
         driver.set_page_load_timeout(45)
@@ -97,10 +109,10 @@ def sign_in(driver):
     from selenium.webdriver.support.ui import WebDriverWait
     from selenium.webdriver.support import expected_conditions as EC
     from selenium.common.exceptions import TimeoutException
-    email = os.environ.get('ITVIEC_EMAIL') or 'khanhdz1703@gmail.com'
-    password = os.environ.get('ITVIEC_PASSWORD') or getpass.getpass('Mật khẩu ITviec (nhập ẩn): ')
+    email = ITVIEC_EMAIL
+    password = ITVIEC_PASSWORD
     if not password:
-        raise LoginRequired('Chưa nhập mật khẩu ITviec.')
+        raise LoginRequired('Chưa cấu hình mật khẩu ITviec trong ITVIEC_PASSWORD.')
     driver.get(LOGIN_URL)
     wait = WebDriverWait(driver, WAIT_SECONDS)
     try:

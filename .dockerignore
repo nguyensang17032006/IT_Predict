@@ -1,0 +1,15 @@
+**/.git
+**/.gitignore
+**/node_modules
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/*.pyd
+**/.env.local
+**/dist
+**/build
+crawler_runtime/
+**/details/
+**/*.html
+**/*.tmp
+

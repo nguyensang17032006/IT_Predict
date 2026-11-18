@@ -467,10 +467,9 @@ def verify_one_missing(page, url):
     return result
 
 def launch_detail_browser(playwright):
-
-    options = dict(headless=False, timeout=BROWSER_TIMEOUT_MS,
-
-                   args=['--window-size=1280,800'])
+    is_headless = os.environ.get('PLAYWRIGHT_HEADLESS', 'true').lower() in ('true', '1') or not os.environ.get('DISPLAY')
+    options = dict(headless=is_headless, timeout=BROWSER_TIMEOUT_MS,
+                   args=['--no-sandbox', '--disable-dev-shm-usage', '--window-size=1280,800'])
 
     try:
 

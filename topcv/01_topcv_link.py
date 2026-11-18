@@ -491,9 +491,9 @@ def collect_all_job_links(diagnostics=None):
 
                         print(f'  Mở Chrome cho trang {number}, vòng {browser_round}...', flush=True)
 
-                        browser = playwright.chromium.launch(headless=False, timeout=BROWSER_TIMEOUT_MS,
-
-                                                             args=['--window-size=1280,800'])
+                        is_headless = os.environ.get('PLAYWRIGHT_HEADLESS', 'true').lower() in ('true', '1') or not os.environ.get('DISPLAY')
+                        browser = playwright.chromium.launch(headless=is_headless, timeout=BROWSER_TIMEOUT_MS,
+                                                             args=['--no-sandbox', '--disable-dev-shm-usage', '--window-size=1280,800'])
 
                         context = browser.new_context(locale='vi-VN')
 

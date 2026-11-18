@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { api } from '../services/api'
 import JobCard from '../components/JobCard'
 import { salary } from '../utils/salary'
@@ -59,14 +60,28 @@ export default function PredictPage() {
   return (
     <div className="career-app">
       <header className="topbar">
-        <div className="brand"><span className="brand-icon" aria-hidden="true">CP</span>CareerPredict</div>
-        <span className="top-note">Dữ liệu tuyển dụng IT</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+          <span className="top-note">Dữ liệu tuyển dụng IT</span>
+          <Link
+            to="/admin"
+            style={{
+              textDecoration: 'none',
+              fontSize: '0.86rem',
+              fontWeight: 600,
+              padding: '6px 12px',
+              borderRadius: 8,
+              background: '#f4f6ff',
+              border: '1px solid #cbd5e9',
+              color: '#263a95'
+            }}
+          >
+            Quản trị
+          </Link>
+        </div>
       </header>
       <main className="shell">
         <section className="intro">
-          <p className="eyebrow">CÔNG CỤ NGHỀ NGHIỆP</p>
           <h1>Dự đoán lương & tìm việc IT</h1>
-          <p>Nhập hồ sơ để xem mức lương tham khảo và tìm tin tuyển dụng phù hợp với kỹ năng.</p>
         </section>
         {optionsError && (
           <div className="notice" role="alert">{optionsError}{' '}

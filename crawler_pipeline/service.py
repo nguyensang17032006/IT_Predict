@@ -51,6 +51,7 @@ PIPELINES_CONFIG = {
         'title': 'Tiền xử lý & Hợp nhất Dữ liệu',
         'steps': [
             {'name': 'Gộp 3 nguồn raw và chuẩn hóa dữ liệu (jobs_clean.csv)', 'script': 'preprocessing_data/preprocessing_data.py'},
+            {'name': 'Đồng bộ Registry và Tutorial GfG', 'script': 'learning_data/sync_after_jobs.py'},
         ]
     }
 }

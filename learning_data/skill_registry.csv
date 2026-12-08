@@ -1,0 +1,57 @@
+﻿skill,skill_id,job_count,curriculum_status,status
+SQL,sql,313,available,discovered
+Python,python,254,available,discovered
+Git,git-github,160,available,discovered
+Linux,linux,143,available,discovered
+aws,aws,142,available,discovered
+Docker,docker,133,available,discovered
+Java,java,122,available,discovered
+power bi,power-bi,109,available,discovered
+JavaScript,javascript,106,available,discovered
+PostgreSQL,postgresql-dba,104,available,discovered
+Kubernetes,kubernetes,102,available,discovered
+REST API,api-design,77,available,empty
+MongoDB,mongodb,64,available,discovered
+devops,devops,62,available,discovered
+Redis,redis,60,available,empty
+React,react,58,available,discovered
+Machine Learning,machine-learning,56,available,discovered
+C++,cpp,54,available,discovered
+HTML,html,53,available,discovered
+Spring,spring-boot,46,available,discovered
+TypeScript,typescript,46,available,discovered
+android,android,46,available,discovered
+CSS,css,45,available,discovered
+Node.js,nodejs,42,available,no_tutorial
+ios,ios,40,available,no_tutorial
+Angular,angular,28,available,discovered
+terraform,terraform,28,available,empty
+Go,golang,23,available,discovered
+PHP,php,22,available,discovered
+graphql,graphql,21,available,discovered
+Django,django,17,available,discovered
+elasticsearch,elasticsearch,17,available,discovered
+Flutter,flutter,16,available,discovered
+react native,react-native,15,available,discovered
+Software Testing,qa,14,available,failed
+Kotlin,kotlin,10,available,failed
+computer science,computer-science,9,available,failed
+Ruby,ruby,8,available,failed
+cyber security,cyber-security,7,available,failed
+data engineer,data-engineer,6,available,failed
+devsecops,devsecops,6,available,failed
+mlops,mlops,5,available,failed
+blockchain,blockchain,3,available,failed
+laravel,laravel,3,available,failed
+Rust,rust,2,available,failed
+ai engineer,ai-engineer,2,available,failed
+cloud computing,cloud-computing,2,available,failed
+product design,product-design,2,available,failed
+prompt engineering,prompt-engineering,2,available,failed
+seo,seo,2,available,failed
+ai agents,ai-agents,1,available,failed
+backend,backend,1,available,failed
+frontend,frontend,1,available,candidate
+full-stack,full-stack,1,available,candidate
+scala,scala,1,available,candidate
+vibe coding,vibe-coding,1,available,candidate

@@ -1,0 +1,482 @@
+{
+  "Python": {
+    "aliases": [],
+    "requires": [],
+    "topics": [
+      "Syntax and data types",
+      "Functions",
+      "Exceptions",
+      "Modules"
+    ],
+    "practice": "Build a command-line tool"
+  },
+  "JavaScript": {
+    "aliases": [
+      "js"
+    ],
+    "requires": [],
+    "topics": [
+      "Variables",
+      "Functions",
+      "Arrays",
+      "Async promises"
+    ],
+    "practice": "Build a small browser app"
+  },
+  "HTML": {
+    "aliases": [],
+    "requires": [],
+    "topics": [
+      "Semantic HTML",
+      "Forms",
+      "Accessibility"
+    ],
+    "practice": "Create an accessible form"
+  },
+  "CSS": {
+    "aliases": [],
+    "requires": [
+      "HTML"
+    ],
+    "topics": [
+      "Selectors",
+      "Box model",
+      "Flexbox",
+      "Grid"
+    ],
+    "practice": "Style a responsive page"
+  },
+  "Git": {
+    "aliases": [],
+    "requires": [],
+    "topics": [
+      "Commits",
+      "Branches",
+      "Merge",
+      "Remote repositories"
+    ],
+    "practice": "Create a repository and merge a branch"
+  },
+  "Linux": {
+    "aliases": [],
+    "requires": [],
+    "topics": [
+      "Shell",
+      "Files",
+      "Permissions",
+      "Processes"
+    ],
+    "practice": "Manage files and permissions"
+  },
+  "SQL": {
+    "aliases": [],
+    "requires": [],
+    "topics": [
+      "SELECT",
+      "JOIN",
+      "GROUP BY",
+      "Transactions"
+    ],
+    "practice": "Query a sample database"
+  },
+  "Docker": {
+    "aliases": [],
+    "requires": [
+      "Linux"
+    ],
+    "topics": [
+      "Images",
+      "Containers",
+      "Dockerfile",
+      "Volumes",
+      "Networks"
+    ],
+    "practice": "Containerize a sample API"
+  },
+  "Software Testing": {
+    "aliases": [
+      "testing",
+      "unit testing",
+      "software test"
+    ],
+    "requires": [],
+    "topics": [
+      "Test cases",
+      "Unit testing",
+      "Integration testing",
+      "Assertions"
+    ],
+    "practice": "Write tests for a small program"
+  },
+  "CI/CD": {
+    "aliases": [
+      "continuous integration",
+      "continuous delivery",
+      "continuous deployment",
+      "ci cd"
+    ],
+    "requires": [
+      "Git",
+      "Software Testing"
+    ],
+    "topics": [
+      "Pipeline stages",
+      "Build",
+      "Automated tests",
+      "Deployment"
+    ],
+    "practice": "Create a test and build pipeline"
+  },
+  "REST API": {
+    "aliases": [
+      "restful api",
+      "restful services"
+    ],
+    "requires": [],
+    "topics": [
+      "HTTP methods",
+      "Status codes",
+      "JSON",
+      "API contracts"
+    ],
+    "practice": "Design a CRUD API"
+  },
+  "Node.js": {
+    "aliases": [
+      "nodejs"
+    ],
+    "requires": [
+      "JavaScript"
+    ],
+    "topics": [
+      "Runtime",
+      "Modules",
+      "Async I/O",
+      "HTTP server"
+    ],
+    "practice": "Build a small HTTP server"
+  },
+  "React": {
+    "aliases": [
+      "reactjs",
+      "react.js"
+    ],
+    "requires": [
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "topics": [
+      "Components",
+      "Props",
+      "State",
+      "Hooks"
+    ],
+    "practice": "Build a form"
+  },
+  "TypeScript": {
+    "aliases": [
+      "ts"
+    ],
+    "requires": [
+      "JavaScript"
+    ],
+    "topics": [
+      "Types",
+      "Interfaces",
+      "Generics"
+    ],
+    "practice": "Type a JavaScript module"
+  },
+  "Java": {
+    "aliases": [],
+    "requires": [],
+    "topics": [
+      "Classes",
+      "Collections",
+      "Exceptions",
+      "Generics"
+    ],
+    "practice": "Build a console app"
+  },
+  "Spring": {
+    "aliases": [
+      "spring boot"
+    ],
+    "requires": [
+      "Java",
+      "REST API"
+    ],
+    "topics": [
+      "Dependency injection",
+      "Controllers",
+      "Services"
+    ],
+    "practice": "Build a REST service"
+  },
+  "PostgreSQL": {
+    "aliases": [
+      "postgres"
+    ],
+    "requires": [
+      "SQL"
+    ],
+    "topics": [
+      "Tables",
+      "Indexes",
+      "Transactions"
+    ],
+    "practice": "Create a relational schema"
+  },
+  "MySQL": {
+    "aliases": [
+      "mysql"
+    ],
+    "requires": [
+      "SQL"
+    ],
+    "topics": [
+      "Tables",
+      "Indexes",
+      "Transactions"
+    ],
+    "practice": "Create a relational schema",
+    "fallback_topics": [
+      "MySQL Installation",
+      "Database and Table Creation",
+      "Data Types",
+      "Constraints",
+      "Indexes",
+      "Transactions",
+      "Query Execution Plans",
+      "Backup and Restore"
+    ]
+  },
+  "Kubernetes": {
+    "aliases": [
+      "k8s"
+    ],
+    "requires": [
+      "Docker"
+    ],
+    "topics": [
+      "Pods",
+      "Deployments",
+      "Services"
+    ],
+    "practice": "Deploy a container locally"
+  },
+  "Django": {
+    "aliases": [],
+    "requires": [
+      "Python",
+      "REST API"
+    ],
+    "topics": [
+      "Models",
+      "Views",
+      "URLs"
+    ],
+    "practice": "Build a CRUD service"
+  },
+  "Flask": {
+    "aliases": [],
+    "requires": [
+      "Python",
+      "REST API"
+    ],
+    "topics": [
+      "Routes",
+      "Requests",
+      "Responses"
+    ],
+    "practice": "Build a JSON API"
+  },
+  "Machine Learning": {
+    "aliases": [],
+    "requires": [
+      "Python"
+    ],
+    "topics": [
+      "Train/test split",
+      "Features",
+      "Metrics",
+      "Overfitting"
+    ],
+    "practice": "Train and evaluate a baseline model"
+  },
+  "Deep Learning": {
+    "aliases": [],
+    "requires": [
+      "Machine Learning"
+    ],
+    "topics": [
+      "Neural networks",
+      "Loss",
+      "Optimization"
+    ],
+    "practice": "Train a small neural network"
+  },
+  "Flutter": {
+    "aliases": [],
+    "requires": [
+      "Dart"
+    ],
+    "topics": [
+      "Widgets",
+      "State",
+      "Navigation"
+    ],
+    "practice": "Build a two-screen app"
+  },
+  "Dart": {
+    "aliases": [],
+    "requires": [],
+    "topics": [
+      "Types",
+      "Functions",
+      "Classes",
+      "Futures"
+    ],
+    "practice": "Build an async console app"
+  },
+  "MongoDB": {
+    "aliases": [],
+    "requires": [],
+    "topics": [
+      "Documents",
+      "Queries",
+      "Indexes"
+    ],
+    "practice": "Create a document collection"
+  },
+  "Redis": {
+    "aliases": [],
+    "requires": [],
+    "topics": [
+      "Keys",
+      "TTL",
+      "Caching"
+    ],
+    "practice": "Build a cache example"
+  },
+  "GitHub Actions": {
+    "aliases": [],
+    "requires": [
+      "CI/CD"
+    ],
+    "topics": [
+      "Workflows",
+      "Jobs",
+      "Steps"
+    ],
+    "practice": "Run automated tests"
+  },
+  "Docker Compose": {
+    "aliases": [],
+    "requires": [
+      "Docker"
+    ],
+    "topics": [
+      "Services",
+      "Volumes",
+      "Networks"
+    ],
+    "practice": "Run a multi-container app"
+  },
+  "FastAPI": {
+    "aliases": [],
+    "requires": [
+      "Python",
+      "REST API"
+    ],
+    "topics": [
+      "Routes",
+      "Validation",
+      "OpenAPI"
+    ],
+    "practice": "Build a typed API"
+  },
+  "Selenium": {
+    "aliases": [],
+    "requires": [
+      "Software Testing"
+    ],
+    "topics": [
+      "Locators",
+      "Waits",
+      "Assertions"
+    ],
+    "practice": "Automate a test page"
+  },
+  "Express.js": {
+    "aliases": [
+      "express",
+      "expressjs"
+    ],
+    "requires": [
+      "Node.js",
+      "REST API"
+    ],
+    "topics": [],
+    "practice": "",
+    "fallback_topics": [
+      "Introduction to Express",
+      "Routing",
+      "Middleware",
+      "Request and Response",
+      "Error Handling",
+      "Validation",
+      "Authentication",
+      "Testing Express APIs"
+    ]
+  },
+  "Kafka": {
+    "aliases": [
+      "apache kafka"
+    ],
+    "requires": [],
+    "topics": [],
+    "practice": "",
+    "fallback_topics": [
+      "Kafka Introduction",
+      "Brokers",
+      "Topics and Partitions",
+      "Producers",
+      "Consumers",
+      "Consumer Groups",
+      "Offsets",
+      "Replication",
+      "Delivery Semantics",
+      "Kafka Connect",
+      "Kafka Streams"
+    ]
+  },
+  "NestJS": {
+    "aliases": [
+      "nest.js",
+      "nest js"
+    ],
+    "requires": [
+      "Node.js",
+      "TypeScript",
+      "REST API"
+    ],
+    "topics": [],
+    "practice": "",
+    "fallback_topics": [
+      "NestJS Introduction",
+      "Modules",
+      "Controllers",
+      "Providers",
+      "Dependency Injection",
+      "DTO Validation",
+      "Pipes",
+      "Guards",
+      "Interceptors",
+      "Exception Filters",
+      "Database Integration",
+      "Testing"
+    ]
+  }
+}

@@ -1,6 +1,7 @@
+import RoadmapPanel from './RoadmapPanel'
 import { validSalary, salary } from '../utils/salary'
 
-export default function JobCard({ job }) {
+export default function JobCard({ job, profileSkills }) {
     const estimated = job.salary_value_source === 'estimated'
     const lo = job.salary_min_million
     const hi = job.salary_max_million
@@ -25,6 +26,7 @@ export default function JobCard({ job }) {
             <p><strong>Khớp</strong> {job.matched_skills}</p>
             {job.missing_skills && <p><strong>Còn thiếu</strong> {job.missing_skills}</p>}
             <a className="job-link" href={job.url} target="_blank" rel="noopener noreferrer">Xem tin gốc ↗</a>
+            <RoadmapPanel job={job} profileSkills={profileSkills} />
         </article>
     )
 }

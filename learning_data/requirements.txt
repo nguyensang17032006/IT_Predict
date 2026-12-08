@@ -1,0 +1,9 @@
+
+beautifulsoup4>=4.12
+python-dotenv>=1.0
+requests>=2.31
+
+selenium>=4.20
+
+sentence-transformers>=3.0
+numpy>=1.26

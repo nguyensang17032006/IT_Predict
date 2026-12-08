@@ -42,6 +42,11 @@ def create_routes(service, health_check):
     def options():
         return jsonify(service.options())
 
+    @bp.post('/cv/parse')
+    def parse_cv():
+        from ..domain.cv_parser import read_cv, extract_profile
+        return jsonify(profile=extract_profile(read_cv(request.files.get('cv')), service.options()))
+
     @bp.post('/predict')
     def predict():
         result = service.predict(request.get_json(silent=True))

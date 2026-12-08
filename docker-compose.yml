@@ -39,9 +39,14 @@ services:
       - FLASK_RUN_HOST=0.0.0.0
       - FLASK_RUN_PORT=5000
       - PIPELINE_URL=http://crawler-pipeline:8000
+      - ROADMAP_ON_DEMAND_AUTHORIZED=${ROADMAP_ON_DEMAND_AUTHORIZED:-0}
+      - ROADMAP_DATABASE_URL=${ROADMAP_DATABASE_URL:-}
+      - ROADMAP_LLM_API_KEY=${ROADMAP_LLM_API_KEY:-}
+      - ROADMAP_LLM_MODEL=${ROADMAP_LLM_MODEL:-}
     volumes:
       - ./backend:/app/backend
       - ./training:/app/training
+      - ./learning_data:/app/learning_data
       - ./preprocessing_data:/app/preprocessing_data
     depends_on:
       - crawler-pipeline

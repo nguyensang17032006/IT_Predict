@@ -16,4 +16,16 @@ def create_app(model_path=None, jobs_path=None):
     app.config['MAX_CONTENT_LENGTH'] = 16*1024
     app.register_blueprint(create_routes(service, lambda: dict(
         model_file_exists=model_path.is_file(), jobs_file_exists=jobs_path.is_file())))
+    from .roadmap.routes import create_roadmap_routes
+    from flask import request
+    app.register_blueprint(create_roadmap_routes(jobs_path))
+    @app.before_request
+    def roadmap_upload_limit():
+        if request.path in ('/api/roadmap/cv', '/api/cv/parse'):
+            request.max_content_length = 6 * 1024 * 1024
+    @app.errorhandler(413)
+    def payload_too_large(exc):
+        from flask import jsonify
+        message = 'CV tối đa 5 MB.' if request.path in ('/api/roadmap/cv', '/api/cv/parse') else 'Dữ liệu gửi lên vượt giới hạn cho phép.'
+        return jsonify(error=message), 413
     return app

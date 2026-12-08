@@ -19,9 +19,13 @@ export default function PredictPage() {
     job_role_std: '', location_std: '', level_std: '', work_type_std: '',
     experience_years: '', desired_salary_million: '', job_location_types: [], skills: [],
   })
+  const [cvBusy, setCvBusy] = useState(false)
+  const [cvMessage, setCvMessage] = useState('')
+  const [cvError, setCvError] = useState('')
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
   const [result, setResult] = useState(null)
+  const [submittedSkills, setSubmittedSkills] = useState([])
   const change = (name, value) => setForm((current) => ({ ...current, [name]: value }))
 
   useEffect(() => {
@@ -32,9 +36,29 @@ export default function PredictPage() {
     return () => controller.abort()
   }, [retry])
 
+  async function uploadCV(event) {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+    if (!file || cvBusy || pending) return
+    setCvError(''); setCvMessage(''); setCvBusy(true)
+    try {
+      if (!/\.(pdf|docx)$/i.test(file.name) || file.size > 5 * 1024 * 1024)
+        throw new Error('Chỉ hỗ trợ PDF/DOCX tối đa 5 MB.')
+      const data = new FormData()
+      data.append('cv', file)
+      const { profile } = await api('/api/cv/parse', { method: 'POST', body: data })
+      setForm(current => ({ ...current, ...profile,
+        skills: [...new Set([...current.skills, ...(profile.skills || [])])],
+      }))
+      setResult(null)
+      setCvMessage(Object.keys(profile).length ? 'Đã điền thông tin từ CV. Kiểm tra và bổ sung các trường còn thiếu.' : 'Không nhận diện được thông tin phù hợp. Vui lòng điền tay.')
+    } catch (err) { setCvError(err.message) }
+    finally { setCvBusy(false) }
+  }
+
   async function submit(event) {
     event.preventDefault()
-    if (pending) return
+    if (pending || cvBusy) return
     setError('')
     setResult(null)
     if (!form.skills.length || !form.job_location_types.length) {
@@ -44,6 +68,7 @@ export default function PredictPage() {
     const payload = { ...form, experience_years: Number(form.experience_years) }
     if (form.desired_salary_million === '') delete payload.desired_salary_million
     else payload.desired_salary_million = Number(form.desired_salary_million)
+    setSubmittedSkills([...payload.skills])
     setPending(true)
     try {
       setResult(await api('/api/predict', {
@@ -62,6 +87,7 @@ export default function PredictPage() {
       <header className="topbar">
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
           <span className="top-note">Dữ liệu tuyển dụng IT</span>
+          <Link to="/roadmaps" className="roadmap-nav-link">Lộ trình học tập</Link>
           <Link
             to="/admin"
             style={{
@@ -92,8 +118,16 @@ export default function PredictPage() {
           <section className="panel">
             <h2>Hồ sơ ứng viên</h2>
             <p className="muted">Chọn thông tin dùng để dự đoán và lọc việc làm.</p>
+            <div className="cv-upload">
+              <label htmlFor="candidate-cv">Tải lên CV (tùy chọn)</label>
+              <input id="candidate-cv" type="file" accept=".pdf,.docx" disabled={!options || pending || cvBusy} onChange={uploadCV} />
+              <p className="muted">PDF/DOCX tối đa 5 MB. Tự động điền hồ sơ từ CV.</p>
+              {cvBusy && <p role="status">Đang đọc CV…</p>}
+              {cvMessage && <p role="status">{cvMessage}</p>}
+              {cvError && <p className="notice" role="alert">{cvError}</p>}
+            </div>
             <form onSubmit={submit}>
-              <fieldset disabled={!options || pending}>
+              <fieldset disabled={!options || pending || cvBusy}>
                 <div className="form-grid">
                   {fields.map(([key, label]) => (
                     <label key={key}>{label}
@@ -104,11 +138,11 @@ export default function PredictPage() {
                     </label>
                   ))}
                   <label>Kinh nghiệm (năm)
-                    <input type="number" min="0" step="0.5" required placeholder="VD 2" value={form.experience_years}
+                    <input type="number" min="0" step="any" required placeholder="VD 2" value={form.experience_years}
                       onChange={(event) => change('experience_years', event.target.value)} />
                   </label>
                   <label>Lương mong muốn (triệu/tháng)
-                    <input type="number" min="0.1" step="0.1" placeholder="Tùy chọn" value={form.desired_salary_million}
+                    <input type="number" min="0.1" step="any" placeholder="Tùy chọn" value={form.desired_salary_million}
                       onChange={(event) => change('desired_salary_million', event.target.value)} />
                   </label>
                 </div>
@@ -163,7 +197,7 @@ export default function PredictPage() {
             {pending && <p className="muted">Đang đối chiếu kỹ năng và mức lương…</p>}
             {!pending && !result && <p className="empty">Nhập hồ sơ để xem kỹ năng khớp và link tuyển dụng gốc.</p>}
             {result && !result.jobs.length && <p className="empty">Chưa tìm thấy tin đang tuyển phù hợp với hồ sơ và bộ lọc.</p>}
-            {result?.jobs.map((job) => <JobCard key={job.url} job={job} />)}
+            {result?.jobs.map((job) => <JobCard key={job.url} job={job} profileSkills={submittedSkills} />)}
           </section>
         </div>
       </main>

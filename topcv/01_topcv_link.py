@@ -17,9 +17,13 @@ import hashlib
 
 import re
 
-import time
+import random
 
+import time
+import os
 import unicodedata
+
+from topcv_browser import create_stealth_context, human_delay, launch_stealth_browser
 
 from email.utils import parsedate_to_datetime
 
@@ -275,7 +279,17 @@ def blocked_page(html):
 
     title = normalized_text(soup.title.get_text(' ', strip=True) if soup.title else '')
 
-    return any(term in title for term in ['access denied', 'attention required', 'just a moment', 'blocked', 'too many requests'])
+    if any(term in title for term in ['access denied', 'attention required', 'just a moment', 'blocked', 'too many requests']):
+        return True
+
+    body_head = normalized_text(soup.get_text(' ', strip=True)[:1200])
+
+    return any(term in body_head for term in [
+        'verify you are human',
+        'checking your browser',
+        'checking if the site connection is secure',
+        'sorry, you have been blocked',
+    ])
 
 def scroll_listing(page, rounds):
 
@@ -491,17 +505,17 @@ def collect_all_job_links(diagnostics=None):
 
                         print(f'  Mở Chrome cho trang {number}, vòng {browser_round}...', flush=True)
 
-                        is_headless = os.environ.get('PLAYWRIGHT_HEADLESS', 'true').lower() in ('true', '1') or not os.environ.get('DISPLAY')
-                        browser = playwright.chromium.launch(headless=is_headless, timeout=BROWSER_TIMEOUT_MS,
-                                                             args=['--no-sandbox', '--disable-dev-shm-usage', '--window-size=1280,800'])
+                        browser = launch_stealth_browser(playwright, timeout_ms=BROWSER_TIMEOUT_MS, prefer_chrome=True)
 
-                        context = browser.new_context(locale='vi-VN')
-
-                        context.set_default_timeout(ACTION_TIMEOUT_MS)
-
-                        context.set_default_navigation_timeout(NAVIGATION_TIMEOUT_MS)
+                        context = create_stealth_context(
+                            browser,
+                            action_timeout_ms=ACTION_TIMEOUT_MS,
+                            navigation_timeout_ms=NAVIGATION_TIMEOUT_MS,
+                        )
 
                         page = context.new_page()
+
+                        human_delay(1.0, 2.0, 'Chờ Chrome ổn định')
 
                         for attempt in range(1, PAGE_LOAD_ATTEMPTS + 1):
 
@@ -640,7 +654,7 @@ def collect_all_job_links(diagnostics=None):
 
                 if number < MAX_PAGES:
 
-                    wait_with_message(PAGE_DELAY, 'Chờ sang trang tiếp theo')
+                    wait_with_message(round(random.uniform(PAGE_DELAY, PAGE_DELAY + 4), 1), 'Chờ sang trang tiếp theo')
 
             else:
 

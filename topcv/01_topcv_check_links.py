@@ -28,6 +28,11 @@ import pandas as pd
 
 from bs4 import BeautifulSoup
 
+import os
+import random
+
+from topcv_browser import create_stealth_context, human_delay, launch_stealth_browser
+
 listing = importlib.import_module('01_topcv_link')
 
 # Explicit bindings let editors and static analyzers resolve every shared name.
@@ -74,6 +79,8 @@ EXPIRED_LANDING_TITLES = {
 
     'TopCV - CV xịn việc làm chất - Tạo CV & Tìm việc miễn phí',
 
+    'Tìm việc làm nhanh, việc làm nổi bật trên toàn quốc',
+
 }
 
 TITLE_CONFIRM_WAIT_MS = listing.TITLE_CONFIRM_WAIT_MS
@@ -98,9 +105,25 @@ close_browser_resources = listing.close_browser_resources
 
 deduplicate_collected_links = listing.deduplicate_collected_links
 
+# Cấu hình delay để giảm tần suất mở/đóng Chrome và tránh bị chặn
+DETAIL_RELOAD_PAUSE = 45
+BLOCK_REOPEN_DELAY = 20
+POST_BLOCK_COOLDOWN_MIN = 12
+POST_BLOCK_COOLDOWN_MAX = 18
+BROWSER_CLOSE_DELAY_MIN = 15.0
+BROWSER_CLOSE_DELAY_MAX = 20.0
+EXTRA_LINK_DELAY = 3
+MAX_BLOCK_REOPENS = 3
+DAILY_CHECKS_FILE = LINKS_FILE.with_name('topcv_detail_daily_checks.json')
+
+
 def read_csv_if_exists(path):
 
     if not path.is_file():
+
+        return pd.DataFrame(columns=COLUMNS)
+
+    if path.stat().st_size == 0 or not path.read_text(encoding='utf-8-sig').strip():
 
         return pd.DataFrame(columns=COLUMNS)
 
@@ -353,7 +376,6 @@ def detail_retryable(result):
 
 MAX_DETAIL_RELOADS = 3
 
-DETAIL_RELOAD_PAUSE = 30
 
 def verify_one_missing(page, url):
 
@@ -467,47 +489,7 @@ def verify_one_missing(page, url):
     return result
 
 def launch_detail_browser(playwright):
-    is_headless = os.environ.get('PLAYWRIGHT_HEADLESS', 'true').lower() in ('true', '1') or not os.environ.get('DISPLAY')
-    options = dict(headless=is_headless, timeout=BROWSER_TIMEOUT_MS,
-                   args=['--no-sandbox', '--disable-dev-shm-usage', '--window-size=1280,800'])
-
-    try:
-
-        return playwright.chromium.launch(channel='chrome', **options)
-
-    except Exception as exc:
-
-        message = str(exc)
-
-        print(f'    Lỗi mở Google Chrome: {type(exc).__name__}: {message}', flush=True)
-
-        missing_browser = any(term in message.lower() for term in (
-
-            "executable doesn't exist", 'executable does not exist',
-
-            'distribution', 'not found', 'cannot find'))
-
-        if not missing_browser:
-
-            raise
-
-        print('    Không tìm thấy Chrome; thử Chromium của Playwright...', flush=True)
-
-        try:
-
-            return playwright.chromium.launch(**options)
-
-        except Exception as fallback_exc:
-
-            print('    Nếu thiếu trình duyệt, dùng đúng Python đang chạy file để cài: '
-
-                  'python -m playwright install chromium', flush=True)
-
-            raise RuntimeError(f'Chrome: {message}; Chromium: {fallback_exc}') from fallback_exc
-
-BLOCK_REOPEN_DELAY = 10
-MAX_BLOCK_REOPENS = 3
-DAILY_CHECKS_FILE = LINKS_FILE.with_name('topcv_detail_daily_checks.json')
+    return launch_stealth_browser(playwright, timeout_ms=BROWSER_TIMEOUT_MS, prefer_chrome=True)
 
 
 def local_day(stamp):
@@ -554,7 +536,7 @@ def checked_today(row, cache):
     return None
 
 
-def verify_missing_links(candidates):
+def verify_missing_links(candidates, on_checkpoint=None):
     results = {}
     if not candidates or not VERIFY_MISSING:
         return results
@@ -581,14 +563,18 @@ def verify_missing_links(candidates):
                     browser = context = None
                     stage = 'launch_browser'
                     try:
+                        human_delay(2.0, 4.0, 'Chờ trước khi mở Chrome')
                         print(f'    Mở Chrome cho link này (vòng {reopen + 1})...', flush=True)
                         browser = launch_detail_browser(playwright)
                         stage = 'create_context'
-                        context = browser.new_context(locale='vi-VN')
-                        context.set_default_timeout(ACTION_TIMEOUT_MS)
-                        context.set_default_navigation_timeout(NAVIGATION_TIMEOUT_MS)
+                        context = create_stealth_context(
+                            browser,
+                            action_timeout_ms=ACTION_TIMEOUT_MS,
+                            navigation_timeout_ms=NAVIGATION_TIMEOUT_MS,
+                        )
                         stage = 'create_page'
                         page = context.new_page()
+                        human_delay(2.0, 3.5, 'Chờ Chrome ổn định')
                         stage = 'verify_detail'
                         result = verify_one_missing(page, url)
                     except Exception as exc:
@@ -599,6 +585,7 @@ def verify_missing_links(candidates):
                     finally:
                         print('    Đóng Chrome của link này...', flush=True)
                         close_browser_resources(context, browser)
+                        human_delay(BROWSER_CLOSE_DELAY_MIN, BROWSER_CLOSE_DELAY_MAX, 'Chờ sau khi đóng Chrome')
                     browser_trace.append({'round': reopen + 1, 'reason': result['reason'],
                                           'attempts': result.get('attempts', [])})
                     result['browser_rounds'] = browser_trace.copy()
@@ -607,18 +594,22 @@ def verify_missing_links(candidates):
                     if reopen == MAX_BLOCK_REOPENS:
                         result['retry_exhausted'] = True
                         break
-                    delay = max(BLOCK_REOPEN_DELAY, result.get('retry_after_seconds', 0))
+                    extra_cooldown = round(random.uniform(POST_BLOCK_COOLDOWN_MIN, POST_BLOCK_COOLDOWN_MAX), 1)
+                    delay = max(BLOCK_REOPEN_DELAY + extra_cooldown, result.get('retry_after_seconds', 0))
                     if delay > MAX_VERIFY_RETRY_WAIT:
                         result.update(retry_deferred=True, retry_after_seconds=delay)
                         break
                     wait_with_message(delay, f'Bị block; chờ mở lại ĐÚNG LINK (lần {reopen + 1}/{MAX_BLOCK_REOPENS})')
                 results[url] = result
                 save_daily_check(cache, url, result)
+                if on_checkpoint is not None and index % 25 == 0:
+                    on_checkpoint(results)
                 if result.get('retry_deferred') or (result['state'] == 'unknown' and detail_retryable(result)):
                     print('Dừng xác minh; giữ trạng thái cũ của link lỗi và các link chưa kiểm tra.', flush=True)
                     break
-                if index < len(pending):
-                    wait_with_message(VERIFY_DELAY, 'Chờ mở Chrome cho link kế tiếp')
+                if index < len(pending) and EXTRA_LINK_DELAY > 0:
+                    next_delay = round(random.uniform(VERIFY_DELAY, VERIFY_DELAY + EXTRA_LINK_DELAY), 1)
+                    wait_with_message(next_delay, 'Chờ nhẹ trước link kế tiếp')
     except KeyboardInterrupt:
         print('Dừng thủ công; giữ kết quả đã kiểm tra và trạng thái cũ của tin còn lại.', flush=True)
     except Exception as exc:
@@ -886,9 +877,15 @@ def sync_job_links():
 
                   if clean_url(row['url']) not in observed
 
+                  and str(row.get('status', '')).strip().lower() != 'expired'
+
                   and (not row.get('search_scope') or row['search_scope'] == scope)] if complete else []
 
-    verifications = verify_missing_links(candidates)
+    def save_checkpoint(partial_verifications):
+        partial_frame, _ = reconcile_links(old, jobs, complete, stamp, scope, partial_verifications)
+        save_history(partial_frame)
+
+    verifications = verify_missing_links(candidates, on_checkpoint=save_checkpoint)
 
     frame, counts = reconcile_links(old, jobs, complete, stamp, scope, verifications)
 

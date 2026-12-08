@@ -1,0 +1,966 @@
+{
+  "https://www.topcv.vn/viec-lam/ky-su-phat-trien-he-thong-nhung/2262740.html": {
+    "state": "expired",
+    "reason": "redirect_to_viec_lam",
+    "checked_at": "2026-12-07T22:41:03+07:00",
+    "http_status": 200,
+    "evidence": "https://www.topcv.vn/viec-lam",
+    "final_url": "https://www.topcv.vn/viec-lam",
+    "page_title": "Tuyển dụng, tìm việc làm 24h, tìm việc nhanh, hiệu quả cùng TopCV",
+    "attempts": [
+      {
+        "attempt": 1,
+        "reload_number": 0,
+        "request": "goto",
+        "state": "expired",
+        "reason": "redirect_to_viec_lam",
+        "http_status": 200,
+        "checked_at": "2026-12-07T22:41:03+07:00"
+      }
+    ],
+    "retry_exhausted": false,
+    "browser_rounds": [
+      {
+        "round": 1,
+        "reason": "redirect_to_viec_lam",
+        "attempts": [
+          {
+            "attempt": 1,
+            "reload_number": 0,
+            "request": "goto",
+            "state": "expired",
+            "reason": "redirect_to_viec_lam",
+            "http_status": 200,
+            "checked_at": "2026-12-07T22:41:03+07:00"
+          }
+        ]
+      }
+    ]
+  },
+  "https://www.topcv.vn/viec-lam/nhan-vien-thiet-ke/2294955.html": {
+    "state": "expired",
+    "reason": "redirect_to_viec_lam",
+    "checked_at": "2026-12-07T23:34:24+07:00",
+    "http_status": 200,
+    "evidence": "https://www.topcv.vn/viec-lam",
+    "final_url": "https://www.topcv.vn/viec-lam",
+    "page_title": "Tuyển dụng, tìm việc làm 24h, tìm việc nhanh, hiệu quả cùng TopCV",
+    "attempts": [
+      {
+        "attempt": 1,
+        "reload_number": 0,
+        "request": "goto",
+        "state": "expired",
+        "reason": "redirect_to_viec_lam",
+        "http_status": 200,
+        "checked_at": "2026-12-07T23:34:24+07:00"
+      }
+    ],
+    "retry_exhausted": false,
+    "browser_rounds": [
+      {
+        "round": 1,
+        "reason": "blocked_or_rate_limited",
+        "attempts": [
+          {
+            "attempt": 1,
+            "reload_number": 0,
+            "request": "goto",
+            "state": "unknown",
+            "reason": "blocked_or_rate_limited",
+            "http_status": 429,
+            "checked_at": "2026-12-07T23:34:13+07:00"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "reason": "redirect_to_viec_lam",
+        "attempts": [
+          {
+            "attempt": 1,
+            "reload_number": 0,
+            "request": "goto",
+            "state": "expired",
+            "reason": "redirect_to_viec_lam",
+            "http_status": 200,
+            "checked_at": "2026-12-07T23:34:24+07:00"
+          }
+        ]
+      }
+    ]
+  },
+  "https://www.topcv.vn/brand/vpbank/tuyen-dung/backend-developer-expert-chuyen-gia-phat-trien-giai-phap-cntt-j2308440.html": {
+    "state": "expired",
+    "reason": "apply_expired_class",
+    "checked_at": "2026-12-08T00:16:20+07:00",
+    "http_status": 200,
+    "evidence": "<div class=\"apply-expired\">\n<i class=\"fa-solid fa-brake-warning\"></i>\n                    Hết hạn ứng tuyển\n                </div>",
+    "final_url": "https://www.topcv.vn/viec-lam/backend-developer-expert-chuyen-gia-phat-trien-giai-phap-cntt/2308440.html",
+    "page_title": "Tuyển Backend Developer Expert - Chuyên Gia Phát Triển Giải Pháp CNTT làm việc tại Ngân Hàng TMCP Việt Nam Thịnh Vượng (VPBank)",
+    "attempts": [
+      {
+        "attempt": 1,
+        "reload_number": 0,
+        "request": "goto",
+        "state": "expired",
+        "reason": "apply_expired_class",
+        "http_status": 200,
+        "checked_at": "2026-12-08T00:16:20+07:00"
+      }
+    ],
+    "retry_exhausted": false,
+    "browser_rounds": [
+      {
+        "round": 1,
+        "reason": "apply_expired_class",
+        "attempts": [
+          {
+            "attempt": 1,
+            "reload_number": 0,
+            "request": "goto",
+            "state": "expired",
+            "reason": "apply_expired_class",
+            "http_status": 200,
+            "checked_at": "2026-12-08T00:16:20+07:00"
+          }
+        ]
+      }
+    ]
+  },
+  "https://www.topcv.vn/brand/vpbank/tuyen-dung/platform-engineering-expert-ha-noi-ta150-j2303825.html": {
+    "state": "expired",
+    "reason": "apply_expired_class",
+    "checked_at": "2026-12-08T00:16:38+07:00",
+    "http_status": 200,
+    "evidence": "<div class=\"apply-expired\">\n<i class=\"fa-solid fa-brake-warning\"></i>\n                    Hết hạn ứng tuyển\n                </div>",
+    "final_url": "https://www.topcv.vn/viec-lam/platform-engineering-expert-ha-noi-ta150/2303825.html",
+    "page_title": "Tuyển Platform Engineering Expert - Hà Nội - TA150 làm việc tại Ngân Hàng TMCP Việt Nam Thịnh Vượng (VPBank)",
+    "attempts": [
+      {
+        "attempt": 1,
+        "reload_number": 0,
+        "request": "goto",
+        "state": "expired",
+        "reason": "apply_expired_class",
+        "http_status": 200,
+        "checked_at": "2026-12-08T00:16:38+07:00"
+      }
+    ],
+    "retry_exhausted": false,
+    "browser_rounds": [
+      {
+        "round": 1,
+        "reason": "apply_expired_class",
+        "attempts": [
+          {
+            "attempt": 1,
+            "reload_number": 0,
+            "request": "goto",
+            "state": "expired",
+            "reason": "apply_expired_class",
+            "http_status": 200,
+            "checked_at": "2026-12-08T00:16:38+07:00"
+          }
+        ]
+      }
+    ]
+  },
+  "https://www.topcv.vn/brand/vpbank/tuyen-dung/senior-lead-business-analyst-debt-collection-domain-ta180-j2299412.html": {
+    "state": "expired",
+    "reason": "redirect_to_viec_lam",
+    "checked_at": "2026-12-08T00:16:53+07:00",
+    "http_status": 200,
+    "evidence": "https://www.topcv.vn/viec-lam",
+    "final_url": "https://www.topcv.vn/viec-lam",
+    "page_title": "Tuyển dụng, tìm việc làm 24h, tìm việc nhanh, hiệu quả cùng TopCV",
+    "attempts": [
+      {
+        "attempt": 1,
+        "reload_number": 0,
+        "request": "goto",
+        "state": "expired",
+        "reason": "redirect_to_viec_lam",
+        "http_status": 200,
+        "checked_at": "2026-12-08T00:16:53+07:00"
+      }
+    ],
+    "retry_exhausted": false,
+    "browser_rounds": [
+      {
+        "round": 1,
+        "reason": "redirect_to_viec_lam",
+        "attempts": [
+          {
+            "attempt": 1,
+            "reload_number": 0,
+            "request": "goto",
+            "state": "expired",
+            "reason": "redirect_to_viec_lam",
+            "http_status": 200,
+            "checked_at": "2026-12-08T00:16:53+07:00"
+          }
+        ]
+      }
+    ]
+  },
+  "https://www.topcv.vn/brand/vpbank/tuyen-dung/senior-team-leader-business-intelligence-eda-division-hn-ta174-j2308458.html": {
+    "state": "expired",
+    "reason": "apply_expired_class",
+    "checked_at": "2026-12-08T00:17:20+07:00",
+    "http_status": 200,
+    "evidence": "<div class=\"apply-expired\">\n<i class=\"fa-solid fa-brake-warning\"></i>\n                    Hết hạn ứng tuyển\n                </div>",
+    "final_url": "https://www.topcv.vn/viec-lam/senior-team-leader-business-intelligence-eda-division-hn-ta174/2308458.html",
+    "page_title": "Tuyển Senior/ Team Leader Business Intelligence (EDA Division) - HN - TA174 làm việc tại Ngân Hàng TMCP Việt Nam Thịnh Vượng (VPBank)",
+    "attempts": [
+      {
+        "attempt": 1,
+        "reload_number": 0,
+        "request": "goto",
+        "state": "expired",
+        "reason": "apply_expired_class",
+        "http_status": 200,
+        "checked_at": "2026-12-08T00:17:20+07:00"
+      }
+    ],
+    "retry_exhausted": false,
+    "browser_rounds": [
+      {
+        "round": 1,
+        "reason": "blocked_or_rate_limited",
+        "attempts": [
+          {
+            "attempt": 1,
+            "reload_number": 0,
+            "request": "goto",
+            "state": "unknown",
+            "reason": "blocked_or_rate_limited",
+            "http_status": 429,
+            "checked_at": "2026-12-08T00:17:08+07:00"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "reason": "apply_expired_class",
+        "attempts": [
+          {
+            "attempt": 1,
+            "reload_number": 0,
+            "request": "goto",
+            "state": "expired",
+            "reason": "apply_expired_class",
+            "http_status": 200,
+            "checked_at": "2026-12-08T00:17:20+07:00"
+          }
+        ]
+      }
+    ]
+  },
+  "https://www.topcv.vn/brand/wayfu/tuyen-dung/nhan-vien-thiet-ke-game-level-fresher-toi-thieu-6-thang-thu-nhap-upto-15-trieu-nghi-thu-7-cn-lam-viec-tai-nam-tu-liem-j2302149.html": {
+    "state": "expired",
+    "reason": "apply_expired_class",
+    "checked_at": "2026-12-08T00:17:35+07:00",
+    "http_status": 200,
+    "evidence": "<div class=\"apply-expired\">\n<i class=\"fa-solid fa-brake-warning\"></i>\n                    Hết hạn ứng tuyển\n                </div>",
+    "final_url": "https://www.topcv.vn/brand/wayfu/tuyen-dung/nhan-vien-thiet-ke-game-level-fresher-toi-thieu-6-thang-thu-nhap-upto-15-trieu-nghi-thu-7-cn-lam-viec-tai-nam-tu-liem-j2302149.html",
+    "page_title": "Tuyển Nhân Viên Thiết Kế Game ( Fresher) làm việc tại WAYFU STUDIO",
+    "attempts": [
+      {
+        "attempt": 1,
+        "reload_number": 0,
+        "request": "goto",
+        "state": "expired",
+        "reason": "apply_expired_class",
+        "http_status": 200,
+        "checked_at": "2026-12-08T00:17:35+07:00"
+      }
+    ],
+    "retry_exhausted": false,
+    "browser_rounds": [
+      {
+        "round": 1,
+        "reason": "apply_expired_class",
+        "attempts": [
+          {
+            "attempt": 1,
+            "reload_number": 0,
+            "request": "goto",
+            "state": "expired",
+            "reason": "apply_expired_class",
+            "http_status": 200,
+            "checked_at": "2026-12-08T00:17:35+07:00"
+          }
+        ]
+      }
+    ]
+  },
+  "https://www.topcv.vn/viec-lam/2d-animator-junior/2057005.html": {
+    "state": "expired",
+    "reason": "redirect_to_viec_lam",
+    "checked_at": "2026-12-08T00:20:48+07:00",
+    "http_status": 200,
+    "evidence": "https://www.topcv.vn/viec-lam",
+    "final_url": "https://www.topcv.vn/viec-lam",
+    "page_title": "Tuyển dụng, tìm việc làm 24h, tìm việc nhanh, hiệu quả cùng TopCV",
+    "attempts": [
+      {
+        "attempt": 1,
+        "reload_number": 0,
+        "request": "goto",
+        "state": "expired",
+        "reason": "redirect_to_viec_lam",
+        "http_status": 200,
+        "checked_at": "2026-12-08T00:20:48+07:00"
+      }
+    ],
+    "retry_exhausted": false,
+    "browser_rounds": [
+      {
+        "round": 1,
+        "reason": "redirect_to_viec_lam",
+        "attempts": [
+          {
+            "attempt": 1,
+            "reload_number": 0,
+            "request": "goto",
+            "state": "expired",
+            "reason": "redirect_to_viec_lam",
+            "http_status": 200,
+            "checked_at": "2026-12-08T00:20:48+07:00"
+          }
+        ]
+      }
+    ]
+  },
+  "https://www.topcv.vn/viec-lam/business-analyst-mes-erp/2277886.html": {
+    "state": "active",
+    "reason": "same_job_posting_available",
+    "checked_at": "2026-12-08T01:56:51+07:00",
+    "http_status": 200,
+    "attempts": [
+      {
+        "attempt": 1,
+        "reload_number": 0,
+        "request": "goto",
+        "state": "active",
+        "reason": "same_job_posting_available",
+        "http_status": 200,
+        "checked_at": "2026-12-08T01:56:51+07:00"
+      }
+    ],
+    "retry_exhausted": false,
+    "browser_rounds": [
+      {
+        "round": 1,
+        "reason": "same_job_posting_available",
+        "attempts": [
+          {
+            "attempt": 1,
+            "reload_number": 0,
+            "request": "goto",
+            "state": "active",
+            "reason": "same_job_posting_available",
+            "http_status": 200,
+            "checked_at": "2026-12-08T01:56:51+07:00"
+          }
+        ]
+      }
+    ]
+  },
+  "https://www.topcv.vn/viec-lam/chuyen-vien-ha-tang-cong-nghe-thong-tin/2368558.html": {
+    "state": "active",
+    "reason": "same_job_posting_available",
+    "checked_at": "2026-12-08T01:57:23+07:00",
+    "http_status": 200,
+    "attempts": [
+      {
+        "attempt": 1,
+        "reload_number": 0,
+        "request": "goto",
+        "state": "active",
+        "reason": "same_job_posting_available",
+        "http_status": 200,
+        "checked_at": "2026-12-08T01:57:23+07:00"
+      }
+    ],
+    "retry_exhausted": false,
+    "browser_rounds": [
+      {
+        "round": 1,
+        "reason": "same_job_posting_available",
+        "attempts": [
+          {
+            "attempt": 1,
+            "reload_number": 0,
+            "request": "goto",
+            "state": "active",
+            "reason": "same_job_posting_available",
+            "http_status": 200,
+            "checked_at": "2026-12-08T01:57:23+07:00"
+          }
+        ]
+      }
+    ]
+  },
+  "https://www.topcv.vn/viec-lam/chuyen-vien-phan-tich-nghiep-vu-onsite-du-an-chinh-phu-di-lam-ngay-thu-nhap-tu-18-32-trieu-thang/1706403.html": {
+    "state": "active",
+    "reason": "same_job_posting_available",
+    "checked_at": "2026-12-08T01:57:59+07:00",
+    "http_status": 200,
+    "attempts": [
+      {
+        "attempt": 1,
+        "reload_number": 0,
+        "request": "goto",
+        "state": "active",
+        "reason": "same_job_posting_available",
+        "http_status": 200,
+        "checked_at": "2026-12-08T01:57:59+07:00"
+      }
+    ],
+    "retry_exhausted": false,
+    "browser_rounds": [
+      {
+        "round": 1,
+        "reason": "same_job_posting_available",
+        "attempts": [
+          {
+            "attempt": 1,
+            "reload_number": 0,
+            "request": "goto",
+            "state": "active",
+            "reason": "same_job_posting_available",
+            "http_status": 200,
+            "checked_at": "2026-12-08T01:57:59+07:00"
+          }
+        ]
+      }
+    ]
+  },
+  "https://www.topcv.vn/viec-lam/cong-tac-vien-xu-ly-du-lieu-hinh-anh/1911605.html": {
+    "state": "active",
+    "reason": "same_job_posting_available",
+    "checked_at": "2026-12-08T01:58:32+07:00",
+    "http_status": 200,
+    "attempts": [
+      {
+        "attempt": 1,
+        "reload_number": 0,
+        "request": "goto",
+        "state": "active",
+        "reason": "same_job_posting_available",
+        "http_status": 200,
+        "checked_at": "2026-12-08T01:58:32+07:00"
+      }
+    ],
+    "retry_exhausted": false,
+    "browser_rounds": [
+      {
+        "round": 1,
+        "reason": "same_job_posting_available",
+        "attempts": [
+          {
+            "attempt": 1,
+            "reload_number": 0,
+            "request": "goto",
+            "state": "active",
+            "reason": "same_job_posting_available",
+            "http_status": 200,
+            "checked_at": "2026-12-08T01:58:32+07:00"
+          }
+        ]
+      }
+    ]
+  },
+  "https://www.topcv.vn/viec-lam/digital-marketing-junior-mobile-app-ho-chi-minh/2367205.html": {
+    "state": "active",
+    "reason": "same_job_posting_available",
+    "checked_at": "2026-12-08T01:59:02+07:00",
+    "http_status": 200,
+    "attempts": [
+      {
+        "attempt": 1,
+        "reload_number": 0,
+        "request": "goto",
+        "state": "active",
+        "reason": "same_job_posting_available",
+        "http_status": 200,
+        "checked_at": "2026-12-08T01:59:02+07:00"
+      }
+    ],
+    "retry_exhausted": false,
+    "browser_rounds": [
+      {
+        "round": 1,
+        "reason": "same_job_posting_available",
+        "attempts": [
+          {
+            "attempt": 1,
+            "reload_number": 0,
+            "request": "goto",
+            "state": "active",
+            "reason": "same_job_posting_available",
+            "http_status": 200,
+            "checked_at": "2026-12-08T01:59:02+07:00"
+          }
+        ]
+      }
+    ]
+  },
+  "https://www.topcv.vn/viec-lam/frontend-engineer/2368599.html": {
+    "state": "active",
+    "reason": "same_job_posting_available",
+    "checked_at": "2026-12-08T01:59:38+07:00",
+    "http_status": 200,
+    "attempts": [
+      {
+        "attempt": 1,
+        "reload_number": 0,
+        "request": "goto",
+        "state": "active",
+        "reason": "same_job_posting_available",
+        "http_status": 200,
+        "checked_at": "2026-12-08T01:59:38+07:00"
+      }
+    ],
+    "retry_exhausted": false,
+    "browser_rounds": [
+      {
+        "round": 1,
+        "reason": "same_job_posting_available",
+        "attempts": [
+          {
+            "attempt": 1,
+            "reload_number": 0,
+            "request": "goto",
+            "state": "active",
+            "reason": "same_job_posting_available",
+            "http_status": 200,
+            "checked_at": "2026-12-08T01:59:38+07:00"
+          }
+        ]
+      }
+    ]
+  },
+  "https://www.topcv.vn/viec-lam/ky-su-giai-phap-nghiep-vu-ba-business-analyst-vts-toi-thieu-2-nam-kinh-nghiem/2023617.html": {
+    "state": "active",
+    "reason": "same_job_posting_available",
+    "checked_at": "2026-12-08T02:00:14+07:00",
+    "http_status": 200,
+    "attempts": [
+      {
+        "attempt": 1,
+        "reload_number": 0,
+        "request": "goto",
+        "state": "active",
+        "reason": "same_job_posting_available",
+        "http_status": 200,
+        "checked_at": "2026-12-08T02:00:14+07:00"
+      }
+    ],
+    "retry_exhausted": false,
+    "browser_rounds": [
+      {
+        "round": 1,
+        "reason": "same_job_posting_available",
+        "attempts": [
+          {
+            "attempt": 1,
+            "reload_number": 0,
+            "request": "goto",
+            "state": "active",
+            "reason": "same_job_posting_available",
+            "http_status": 200,
+            "checked_at": "2026-12-08T02:00:14+07:00"
+          }
+        ]
+      }
+    ]
+  },
+  "https://www.topcv.vn/viec-lam/ky-su-kiem-soat-chat-luong-qc-engineer/2367716.html": {
+    "state": "active",
+    "reason": "same_job_posting_available",
+    "checked_at": "2026-12-08T02:00:49+07:00",
+    "http_status": 200,
+    "attempts": [
+      {
+        "attempt": 1,
+        "reload_number": 0,
+        "request": "goto",
+        "state": "active",
+        "reason": "same_job_posting_available",
+        "http_status": 200,
+        "checked_at": "2026-12-08T02:00:49+07:00"
+      }
+    ],
+    "retry_exhausted": false,
+    "browser_rounds": [
+      {
+        "round": 1,
+        "reason": "same_job_posting_available",
+        "attempts": [
+          {
+            "attempt": 1,
+            "reload_number": 0,
+            "request": "goto",
+            "state": "active",
+            "reason": "same_job_posting_available",
+            "http_status": 200,
+            "checked_at": "2026-12-08T02:00:49+07:00"
+          }
+        ]
+      }
+    ]
+  },
+  "https://www.topcv.vn/viec-lam/ky-su-tu-dong-hoa-mes-developer-net-c/2364703.html": {
+    "state": "active",
+    "reason": "same_job_posting_available",
+    "checked_at": "2026-12-08T02:01:23+07:00",
+    "http_status": 200,
+    "attempts": [
+      {
+        "attempt": 1,
+        "reload_number": 0,
+        "request": "goto",
+        "state": "active",
+        "reason": "same_job_posting_available",
+        "http_status": 200,
+        "checked_at": "2026-12-08T02:01:23+07:00"
+      }
+    ],
+    "retry_exhausted": false,
+    "browser_rounds": [
+      {
+        "round": 1,
+        "reason": "same_job_posting_available",
+        "attempts": [
+          {
+            "attempt": 1,
+            "reload_number": 0,
+            "request": "goto",
+            "state": "active",
+            "reason": "same_job_posting_available",
+            "http_status": 200,
+            "checked_at": "2026-12-08T02:01:23+07:00"
+          }
+        ]
+      }
+    ]
+  },
+  "https://www.topcv.vn/viec-lam/middle-java-developer/2235088.html": {
+    "state": "active",
+    "reason": "same_job_posting_available",
+    "checked_at": "2026-12-08T02:01:57+07:00",
+    "http_status": 200,
+    "attempts": [
+      {
+        "attempt": 1,
+        "reload_number": 0,
+        "request": "goto",
+        "state": "active",
+        "reason": "same_job_posting_available",
+        "http_status": 200,
+        "checked_at": "2026-12-08T02:01:57+07:00"
+      }
+    ],
+    "retry_exhausted": false,
+    "browser_rounds": [
+      {
+        "round": 1,
+        "reason": "same_job_posting_available",
+        "attempts": [
+          {
+            "attempt": 1,
+            "reload_number": 0,
+            "request": "goto",
+            "state": "active",
+            "reason": "same_job_posting_available",
+            "http_status": 200,
+            "checked_at": "2026-12-08T02:01:57+07:00"
+          }
+        ]
+      }
+    ]
+  },
+  "https://www.topcv.vn/viec-lam/net-developer-backend-frontend/1236284.html": {
+    "state": "active",
+    "reason": "same_job_posting_available",
+    "checked_at": "2026-12-08T02:02:28+07:00",
+    "http_status": 200,
+    "attempts": [
+      {
+        "attempt": 1,
+        "reload_number": 0,
+        "request": "goto",
+        "state": "active",
+        "reason": "same_job_posting_available",
+        "http_status": 200,
+        "checked_at": "2026-12-08T02:02:28+07:00"
+      }
+    ],
+    "retry_exhausted": false,
+    "browser_rounds": [
+      {
+        "round": 1,
+        "reason": "same_job_posting_available",
+        "attempts": [
+          {
+            "attempt": 1,
+            "reload_number": 0,
+            "request": "goto",
+            "state": "active",
+            "reason": "same_job_posting_available",
+            "http_status": 200,
+            "checked_at": "2026-12-08T02:02:28+07:00"
+          }
+        ]
+      }
+    ]
+  },
+  "https://www.topcv.vn/viec-lam/nhan-vien-hanh-chinh-gan-nhan-du-lieu-hinh-anh-ai-khong-yeu-cau-kinh-nghiem/2309792.html": {
+    "state": "active",
+    "reason": "same_job_posting_available",
+    "checked_at": "2026-12-08T02:03:01+07:00",
+    "http_status": 200,
+    "attempts": [
+      {
+        "attempt": 1,
+        "reload_number": 0,
+        "request": "goto",
+        "state": "active",
+        "reason": "same_job_posting_available",
+        "http_status": 200,
+        "checked_at": "2026-12-08T02:03:01+07:00"
+      }
+    ],
+    "retry_exhausted": false,
+    "browser_rounds": [
+      {
+        "round": 1,
+        "reason": "same_job_posting_available",
+        "attempts": [
+          {
+            "attempt": 1,
+            "reload_number": 0,
+            "request": "goto",
+            "state": "active",
+            "reason": "same_job_posting_available",
+            "http_status": 200,
+            "checked_at": "2026-12-08T02:03:01+07:00"
+          }
+        ]
+      }
+    ]
+  },
+  "https://www.topcv.vn/viec-lam/nhan-vien-thiet-ke-do-hoa-graphic-designer/2367491.html": {
+    "state": "active",
+    "reason": "same_job_posting_available",
+    "checked_at": "2026-12-08T02:03:34+07:00",
+    "http_status": 200,
+    "attempts": [
+      {
+        "attempt": 1,
+        "reload_number": 0,
+        "request": "goto",
+        "state": "active",
+        "reason": "same_job_posting_available",
+        "http_status": 200,
+        "checked_at": "2026-12-08T02:03:34+07:00"
+      }
+    ],
+    "retry_exhausted": false,
+    "browser_rounds": [
+      {
+        "round": 1,
+        "reason": "same_job_posting_available",
+        "attempts": [
+          {
+            "attempt": 1,
+            "reload_number": 0,
+            "request": "goto",
+            "state": "active",
+            "reason": "same_job_posting_available",
+            "http_status": 200,
+            "checked_at": "2026-12-08T02:03:34+07:00"
+          }
+        ]
+      }
+    ]
+  },
+  "https://www.topcv.vn/viec-lam/nhan-vien-thiet-ke-tai-ha-noi/2369013.html": {
+    "state": "active",
+    "reason": "same_job_posting_available",
+    "checked_at": "2026-12-08T02:04:06+07:00",
+    "http_status": 200,
+    "attempts": [
+      {
+        "attempt": 1,
+        "reload_number": 0,
+        "request": "goto",
+        "state": "active",
+        "reason": "same_job_posting_available",
+        "http_status": 200,
+        "checked_at": "2026-12-08T02:04:06+07:00"
+      }
+    ],
+    "retry_exhausted": false,
+    "browser_rounds": [
+      {
+        "round": 1,
+        "reason": "same_job_posting_available",
+        "attempts": [
+          {
+            "attempt": 1,
+            "reload_number": 0,
+            "request": "goto",
+            "state": "active",
+            "reason": "same_job_posting_available",
+            "http_status": 200,
+            "checked_at": "2026-12-08T02:04:06+07:00"
+          }
+        ]
+      }
+    ]
+  },
+  "https://www.topcv.vn/viec-lam/senior-back-end-developer-python-rust/2366326.html": {
+    "state": "active",
+    "reason": "same_job_posting_available",
+    "checked_at": "2026-12-08T02:04:39+07:00",
+    "http_status": 200,
+    "attempts": [
+      {
+        "attempt": 1,
+        "reload_number": 0,
+        "request": "goto",
+        "state": "active",
+        "reason": "same_job_posting_available",
+        "http_status": 200,
+        "checked_at": "2026-12-08T02:04:39+07:00"
+      }
+    ],
+    "retry_exhausted": false,
+    "browser_rounds": [
+      {
+        "round": 1,
+        "reason": "same_job_posting_available",
+        "attempts": [
+          {
+            "attempt": 1,
+            "reload_number": 0,
+            "request": "goto",
+            "state": "active",
+            "reason": "same_job_posting_available",
+            "http_status": 200,
+            "checked_at": "2026-12-08T02:04:39+07:00"
+          }
+        ]
+      }
+    ]
+  },
+  "https://www.topcv.vn/viec-lam/senior-cocos-creater-front-end/2364563.html": {
+    "state": "active",
+    "reason": "same_job_posting_available",
+    "checked_at": "2026-12-08T02:05:13+07:00",
+    "http_status": 200,
+    "attempts": [
+      {
+        "attempt": 1,
+        "reload_number": 0,
+        "request": "goto",
+        "state": "active",
+        "reason": "same_job_posting_available",
+        "http_status": 200,
+        "checked_at": "2026-12-08T02:05:13+07:00"
+      }
+    ],
+    "retry_exhausted": false,
+    "browser_rounds": [
+      {
+        "round": 1,
+        "reason": "same_job_posting_available",
+        "attempts": [
+          {
+            "attempt": 1,
+            "reload_number": 0,
+            "request": "goto",
+            "state": "active",
+            "reason": "same_job_posting_available",
+            "http_status": 200,
+            "checked_at": "2026-12-08T02:05:13+07:00"
+          }
+        ]
+      }
+    ]
+  },
+  "https://www.topcv.vn/viec-lam/senior-quality-analyst/2364926.html": {
+    "state": "active",
+    "reason": "same_job_posting_available",
+    "checked_at": "2026-12-08T02:05:53+07:00",
+    "http_status": 200,
+    "attempts": [
+      {
+        "attempt": 1,
+        "reload_number": 0,
+        "request": "goto",
+        "state": "active",
+        "reason": "same_job_posting_available",
+        "http_status": 200,
+        "checked_at": "2026-12-08T02:05:53+07:00"
+      }
+    ],
+    "retry_exhausted": false,
+    "browser_rounds": [
+      {
+        "round": 1,
+        "reason": "same_job_posting_available",
+        "attempts": [
+          {
+            "attempt": 1,
+            "reload_number": 0,
+            "request": "goto",
+            "state": "active",
+            "reason": "same_job_posting_available",
+            "http_status": 200,
+            "checked_at": "2026-12-08T02:05:53+07:00"
+          }
+        ]
+      }
+    ]
+  },
+  "https://www.topcv.vn/viec-lam/truong-nhom-ky-thuat-thu-nhap-hap-dan-thuong/2371135.html": {
+    "state": "active",
+    "reason": "same_job_posting_available",
+    "checked_at": "2026-12-08T02:06:26+07:00",
+    "http_status": 200,
+    "attempts": [
+      {
+        "attempt": 1,
+        "reload_number": 0,
+        "request": "goto",
+        "state": "active",
+        "reason": "same_job_posting_available",
+        "http_status": 200,
+        "checked_at": "2026-12-08T02:06:26+07:00"
+      }
+    ],
+    "retry_exhausted": false,
+    "browser_rounds": [
+      {
+        "round": 1,
+        "reason": "same_job_posting_available",
+        "attempts": [
+          {
+            "attempt": 1,
+            "reload_number": 0,
+            "request": "goto",
+            "state": "active",
+            "reason": "same_job_posting_available",
+            "http_status": 200,
+            "checked_at": "2026-12-08T02:06:26+07:00"
+          }
+        ]
+      }
+    ]
+  }
+}

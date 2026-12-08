@@ -2,4 +2,12 @@ Itviet/details
 topcv/details
 Vnwork/details
 crawler_runtime/
+<<<<<<< HEAD
 .env
+=======
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.tmp
+>>>>>>> 9c65a01fd1c88b2ccede7da0a83438a2cb58089e

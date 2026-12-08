@@ -1,3 +1,4 @@
+import json
 import os
 import requests
 from flask import Blueprint, jsonify, request
@@ -10,6 +11,36 @@ FIELDS = ['title','company','location_std','url','salary_min_million','salary_ma
           'skill_coverage','ranking_score','status_checked_at']
 
 
+def _safe_parse_json_response(res):
+    """Kiểm tra response không rỗng và đúng định dạng JSON trước khi parse."""
+    raw_text = (res.text or '').strip()
+    if not raw_text:
+        if 200 <= res.status_code < 300:
+            return {
+                'success': False,
+                'is_running': False,
+                'error': f'Pipeline Service trả về phản hồi rỗng (HTTP {res.status_code}).',
+            }, 502
+        return {
+            'success': False,
+            'is_running': False,
+            'error': f'Pipeline Service lỗi HTTP {res.status_code} với nội dung rỗng.',
+        }, res.status_code
+
+    try:
+        payload = json.loads(raw_text)
+    except (ValueError, TypeError):
+        return {
+            'success': False,
+            'is_running': False,
+            'error': f'Pipeline Service trả về dữ liệu không phải JSON hợp lệ (HTTP {res.status_code}).',
+        }, (502 if res.status_code < 400 else res.status_code)
+
+    if not isinstance(payload, dict):
+        payload = {'success': 200 <= res.status_code < 300, 'data': payload}
+    return payload, res.status_code
+
+
 def proxy_pipeline(path, method='GET', json_data=None):
     """Chuyển tiếp request sang Pipeline Service độc lập (cổng 8000)."""
     target = f"{PIPELINE_URL.rstrip('/')}{path}"
@@ -17,8 +48,9 @@ def proxy_pipeline(path, method='GET', json_data=None):
         if method == 'GET':
             res = requests.get(target, timeout=4)
         else:
-            res = requests.post(target, json=json_data, timeout=6)
-        return jsonify(res.json()), res.status_code
+            res = requests.post(target, json=json_data, timeout=8)
+        payload, status_code = _safe_parse_json_response(res)
+        return jsonify(payload), status_code
     except requests.exceptions.ConnectionError:
         return jsonify({
             'success': False,
@@ -27,8 +59,15 @@ def proxy_pipeline(path, method='GET', json_data=None):
             'error': 'Dịch vụ Crawler Pipeline (cổng 8000) hiện chưa được bật. Vui lòng chạy lệnh: python crawler_pipeline/service.py',
             'logs': ['[HỆ THỐNG] Dịch vụ Crawler Pipeline (cổng 8000) chưa được bật. Hãy khởi chạy service bằng lệnh: python crawler_pipeline/service.py']
         }), 503
+    except requests.exceptions.Timeout:
+        return jsonify({
+            'success': False,
+            'error': 'Yêu cầu tới Dịch vụ Crawler Pipeline (cổng 8000) bị quá thời gian chờ.'
+        }), 504
+    except requests.exceptions.RequestException as e:
+        return jsonify({'success': False, 'error': f'Lỗi giao tiếp Pipeline Service: {str(e)}'}), 502
     except Exception as e:
-        return jsonify({'success': False, 'error': f'Lỗi kết nối Pipeline: {str(e)}'}), 500
+        return jsonify({'success': False, 'error': f'Lỗi nội bộ khi gọi Pipeline: {str(e)}'}), 500
 
 
 def create_routes(service, health_check):
@@ -85,5 +124,9 @@ def create_routes(service, health_check):
     @bp.errorhandler(DataUnavailable)
     def unavailable(exc):
         return jsonify(error=str(exc)), 503
+
+    @bp.errorhandler(Exception)
+    def handle_unexpected_error(exc):
+        return jsonify(success=False, error=f'Lỗi máy chủ backend: {str(exc)}'), 500
 
     return bp

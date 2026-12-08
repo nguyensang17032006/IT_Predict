@@ -26,6 +26,7 @@ class PipelineApplicationService:
         self._lock = threading.Lock()
         self._thread: threading.Thread = None
         self._stop_requested = False
+        self._run_id = 0
         self._logs: List[str] = []
         self._max_logs = 3000
         self._state = {
@@ -79,6 +80,8 @@ class PipelineApplicationService:
                 return False, f'Nguồn {source} không hợp lệ.'
 
             self._stop_requested = False
+            self._run_id += 1
+            run_id = self._run_id
             self._logs.clear()
             self._state = {
                 'is_running': True,
@@ -94,7 +97,7 @@ class PipelineApplicationService:
 
             self._thread = threading.Thread(
                 target=self._run_worker,
-                args=(steps,),
+                args=(steps, run_id),
                 daemon=True
             )
             self._thread.start()
@@ -106,65 +109,78 @@ class PipelineApplicationService:
                 return False, 'Không có tiến trình nào đang chạy.'
 
             self._stop_requested = True
-            self.process_runner.kill_current_process()
-
             self._state['status'] = 'stopped'
             self._state['is_running'] = False
             self._state['finished_at'] = datetime.now().strftime('%H:%M:%S %d/%m/%Y')
-            self.append_log('[STOPPED] Quản trị viên đã yêu cầu dừng Pipeline.')
-            return True, 'Đã gửi lệnh dừng tiến trình.'
 
-    def _run_worker(self, steps: List[PipelineStep]):
+        try:
+            self.process_runner.kill_current_process()
+        except Exception as exc:
+            self.append_log(f'[WARNING] Lỗi khi ngắt tiến trình con: {exc}')
+
+        self.append_log('[STOPPED] Quản trị viên đã yêu cầu dừng Pipeline.')
+        return True, 'Đã gửi lệnh dừng tiến trình.'
+
+    def _run_worker(self, steps: List[PipelineStep], run_id: int):
         self.append_log('================================================================================')
         self.append_log(f'🚀 [CLEAN ARCHITECTURE PIPELINE] BẮT ĐẦU CRAWL & XỬ LÝ CSV ({len(steps)} BƯỚC)')
         self.append_log(f'Bắt đầu: {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}')
         self.append_log('================================================================================')
 
-        for idx, step in enumerate(steps, start=1):
-            if self._stop_requested:
-                break
+        try:
+            for idx, step in enumerate(steps, start=1):
+                with self._lock:
+                    if self._stop_requested or self._run_id != run_id:
+                        break
+                    self._state['current_step_index'] = idx
+                    self._state['current_step_name'] = step.name
 
-            script_full = self.root_dir / step.script
+                script_full = self.root_dir / step.script
+                self.append_log(f'\n▶ [{idx}/{len(steps)}] ĐANG THỰC HIỆN: {step.name}')
+
+                if not script_full.exists():
+                    err = f'Không tìm thấy file: {script_full}'
+                    self.append_log(f'❌ [LỖI]: {err}')
+                    self._terminate_error(err, run_id)
+                    return
+
+                return_code = self.process_runner.execute_script(
+                    script_path=script_full,
+                    cwd=script_full.parent,
+                    on_line_output=self.append_log,
+                    is_stop_requested=lambda: self._stop_requested or self._run_id != run_id
+                )
+
+                with self._lock:
+                    stopped = self._stop_requested or self._run_id != run_id
+
+                if stopped:
+                    self.append_log(f'⚠️ Bước [{idx}/{len(steps)}] đã bị hủy bỏ.')
+                    break
+
+                if return_code != 0:
+                    err = f'Script {step.script} thất bại với mã lỗi {return_code}.'
+                    self.append_log(f'❌ {err}')
+                    self._terminate_error(err, run_id)
+                    return
+
+                self.append_log(f'✔ HOÀN THÀNH BƯỚC [{idx}/{len(steps)}]: {step.name}')
+
             with self._lock:
-                self._state['current_step_index'] = idx
-                self._state['current_step_name'] = step.name
+                if not self._stop_requested and self._run_id == run_id:
+                    self._state['status'] = 'success'
+                    self._state['is_running'] = False
+                    self._state['finished_at'] = datetime.now().strftime('%H:%M:%S %d/%m/%Y')
+                    self.append_log('\n🎉🎉🎉 TOÀN BỘ CÁC BƯỚC ĐÃ HOÀN TẤT VÀ LƯU VÀO FILE CSV THÀNH CÔNG!')
+        except Exception as exc:
+            err = f'Lỗi không mong muốn trong pipeline worker: {exc}'
+            self.append_log(f'❌ [EXCEPTION]: {err}')
+            self._terminate_error(err, run_id)
 
-            self.append_log(f'\n▶ [{idx}/{len(steps)}] ĐANG THỰC HIỆN: {step.name}')
-
-            if not script_full.exists():
-                err = f'Không tìm thấy file: {script_full}'
-                self.append_log(f'❌ [LỖI]: {err}')
-                self._terminate_error(err)
-                return
-
-            return_code = self.process_runner.execute_script(
-                script_path=script_full,
-                cwd=script_full.parent,
-                on_line_output=self.append_log,
-                is_stop_requested=lambda: self._stop_requested
-            )
-
-            if self._stop_requested:
-                self.append_log(f'⚠️ Bước [{idx}/{len(steps)}] đã bị hủy bỏ.')
-                break
-
-            if return_code != 0:
-                err = f'Script {step.script} thất bại với mã lỗi {return_code}.'
-                self.append_log(f'❌ {err}')
-                self._terminate_error(err)
-                return
-
-            self.append_log(f'✔ HOÀN THÀNH BƯỚC [{idx}/{len(steps)}]: {step.name}')
-
+    def _terminate_error(self, err_msg: str, run_id: int = None):
         with self._lock:
-            if not self._stop_requested:
-                self._state['status'] = 'success'
-                self._state['is_running'] = False
-                self._state['finished_at'] = datetime.now().strftime('%H:%M:%S %d/%m/%Y')
-                self.append_log('\n🎉🎉🎉 TOÀN BỘ CÁC BƯỚC ĐÃ HOÀN TẤT VÀ LƯU VÀO FILE CSV THÀNH CÔNG!')
-
-    def _terminate_error(self, err_msg: str):
-        with self._lock:
+            if run_id is not None and (self._run_id != run_id or self._stop_requested):
+                return
             self._state['status'] = 'error'
             self._state['is_running'] = False
             self._state['error_message'] = err_msg

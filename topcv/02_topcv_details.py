@@ -13,10 +13,13 @@ from pathlib import Path
 from datetime import datetime, timedelta, timezone
 import hashlib
 import json
+import random
 import re
 import time
-
+import os
 import pandas as pd
+
+from topcv_browser import create_stealth_context, human_delay, launch_stealth_browser
 
 
 # =========================================================
@@ -32,11 +35,15 @@ SITE_TZ = timezone(timedelta(hours=7))
 FORCE_REFRESH = False  # True: check every active job again, even if checked today.
 
 
-REQUEST_DELAY = 2
+REQUEST_DELAY = 15
 
 # Một link bị block / không vào được tối đa 3 lần thì bỏ qua link đó.
 MAX_RETRIES_PER_JOB = 3
-RETRY_DELAY = 5
+RETRY_DELAY = 10
+
+# Khi bị chặn: đóng browser và chờ tối thiểu 15s rồi mới mở lại.
+BLOCK_MIN_WAIT = 15
+BLOCK_MAX_WAIT = 20
 
 # Các HTTP status được xem là block/rate-limit.
 BLOCK_STATUS = {403, 419, 429}
@@ -115,6 +122,10 @@ def is_blocked(page, status):
         "access denied",
         "too many requests",
         "sorry, you have been blocked",
+        "just a moment",
+        "verify you are human",
+        "checking your browser",
+        "checking if the site connection is secure",
     ]
 
     try:
@@ -233,26 +244,17 @@ def download_one_job_once(p, job_id, url, output_path):
     try:
         print("Mở browser mới...")
 
-        is_headless = os.environ.get('PLAYWRIGHT_HEADLESS', 'true').lower() in ('true', '1') or not os.environ.get('DISPLAY')
-        browser = p.chromium.launch(
-            headless=is_headless,
-            args=[
-                "--no-sandbox",
-                "--disable-dev-shm-usage",
-                "--window-position=-32000,-32000",
-                "--window-size=800,600",
-            ],
-        )
+        browser = launch_stealth_browser(p, timeout_ms=30000, prefer_chrome=True)
 
-        context = browser.new_context(
-            locale="vi-VN",
-            viewport={
-                "width": 1280,
-                "height": 800,
-            },
+        context = create_stealth_context(
+            browser,
+            action_timeout_ms=10000,
+            navigation_timeout_ms=60000,
         )
 
         page = context.new_page()
+
+        human_delay(1.0, 2.0, "Chờ Chrome ổn định")
 
         response = page.goto(
             url,
@@ -279,8 +281,12 @@ def download_one_job_once(p, job_id, url, output_path):
             print(f"✗ HTTP {status} -> không vào được")
             return "failed"
 
-        # Chờ JS render
-        page.wait_for_timeout(5000)
+        # Chờ JS render & cuộn nhẹ giống người dùng thật
+        page.wait_for_timeout(random.randint(3500, 5500))
+        try:
+            page.evaluate("window.scrollBy(0, 350)")
+        except Exception:
+            pass
 
         # Kiểm tra block sau render
         if is_blocked(page, status):
@@ -339,6 +345,7 @@ def download_one_job(p, job_id, url, output_path):
     """
     Nếu link bị block hoặc không vào được:
         thử lại tối đa MAX_RETRIES_PER_JOB lần.
+        Nếu bị block: đã đóng browser ở finally, chờ 10-15s rồi mới mở lại.
 
     Sau 3 lần vẫn không vào được:
         skip link đó và tiếp tục job kế tiếp.
@@ -366,16 +373,23 @@ def download_one_job(p, job_id, url, output_path):
         if result == "skip":
             return "skip"
 
-        # blocked hoặc failed -> retry
+        # blocked hoặc failed -> retry (browser của lần này đã được đóng trong finally)
         if attempt < MAX_RETRIES_PER_JOB:
-            print(
-                f"⚠ Chưa vào được link "
-                f"({attempt}/{MAX_RETRIES_PER_JOB})"
-            )
-            print(
-                f"Chờ {RETRY_DELAY}s rồi thử lại chính link này..."
-            )
-            time.sleep(RETRY_DELAY)
+            if result == "blocked":
+                wait_seconds = random.uniform(BLOCK_MIN_WAIT, BLOCK_MAX_WAIT)
+                print(
+                    f"🛑 Bị chặn ({attempt}/{MAX_RETRIES_PER_JOB}); "
+                    f"đã đóng browser, chờ {wait_seconds:.1f}s rồi mở lại...",
+                    flush=True,
+                )
+                time.sleep(wait_seconds)
+            else:
+                print(
+                    f"⚠ Chưa vào được link ({attempt}/{MAX_RETRIES_PER_JOB}); "
+                    f"chờ {RETRY_DELAY}s rồi thử lại chính link này...",
+                    flush=True,
+                )
+                time.sleep(RETRY_DELAY)
 
     print(
         f"↪ Đã thử {MAX_RETRIES_PER_JOB} lần vẫn không vào được "
@@ -448,7 +462,8 @@ def main():
                     else:
                         record["message"] = "Không cập nhật được tin; giữ HTML cũ nếu có. Chạy lại sẽ thử lại."
                 results.append(record)
-                time.sleep(REQUEST_DELAY)
+                if index < len(active):
+                    human_delay(REQUEST_DELAY, REQUEST_DELAY + 3, "Đã đóng Chrome; chờ chống bot trước khi mở link tiếp theo")
         run_finished = True
     except KeyboardInterrupt:
         print("Đã dừng thủ công; HTML và ngày kiểm tra của tin đã hoàn tất được giữ lại.")

@@ -2,3 +2,8 @@ Itviet/details
 topcv/details
 Vnwork/details
 crawler_runtime/
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.tmp

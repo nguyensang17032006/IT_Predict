@@ -3,11 +3,44 @@ import sys
 from pathlib import Path
 from flask import Flask
 
+try:
+    from apscheduler.schedulers.background import BackgroundScheduler
+    from apscheduler.triggers.cron import CronTrigger
+except ImportError:
+    BackgroundScheduler = None
+    CronTrigger = None
+
 # Đảm bảo import được module nội bộ
 CURRENT_DIR = Path(__file__).resolve().parent
 ROOT = CURRENT_DIR.parent
 if str(CURRENT_DIR) not in sys.path:
     sys.path.insert(0, str(CURRENT_DIR))
+
+
+def _load_env_file(env_path: Path):
+    if not env_path.is_file():
+        return
+    try:
+        for raw_line in env_path.read_text(encoding='utf-8').splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith('#') or '=' not in line:
+                continue
+            key, val = line.split('=', 1)
+            key = key.strip()
+            val = val.strip().strip('"').strip("'")
+            if key and key not in os.environ:
+                os.environ[key] = val
+    except Exception:
+        pass
+
+
+try:
+    from dotenv import load_dotenv
+    load_dotenv(ROOT / '.env', override=False)
+    load_dotenv(CURRENT_DIR / '.env', override=False)
+except ImportError:
+    _load_env_file(ROOT / '.env')
+    _load_env_file(CURRENT_DIR / '.env')
 
 from src.infrastructure.csv_adapter import CsvStorageAdapter
 from src.infrastructure.process_runner import ProcessRunner
@@ -78,6 +111,31 @@ def create_app():
         process_runner=process_runner,
         pipelines_config=PIPELINES_CONFIG
     )
+
+    schedule_enabled = os.environ.get('SCHEDULE_ENABLED', 'true').lower() in ('true', '1', 'yes')
+    schedule_hour = int(os.environ.get('SCHEDULE_HOUR', 2))
+    schedule_minute = int(os.environ.get('SCHEDULE_MINUTE', 0))
+    schedule_source = os.environ.get('SCHEDULE_SOURCE', 'all')
+
+    if schedule_enabled:
+        if BackgroundScheduler is None or CronTrigger is None:
+            print("⚠️ [SCHEDULER] Thiếu thư viện APScheduler trong container; tạm bỏ qua cron cho đến khi rebuild image.")
+        else:
+            scheduler = BackgroundScheduler(timezone='Asia/Ho_Chi_Minh')
+
+            def scheduled_job():
+                ok, msg = service.start_pipeline(schedule_source)
+                if not ok:
+                    service.append_log(f'[SCHEDULER] Bỏ qua lịch chạy ({schedule_source}): {msg}')
+
+            scheduler.add_job(
+                scheduled_job,
+                trigger=CronTrigger(hour=schedule_hour, minute=schedule_minute),
+                id='crawler_pipeline_cron',
+                replace_existing=True,
+            )
+            scheduler.start()
+            print(f"⏰ [SCHEDULER] Đã bật lịch chạy '{schedule_source}' lúc {schedule_hour:02d}:{schedule_minute:02d} (Asia/Ho_Chi_Minh).")
 
     flask_app = Flask(__name__)
     flask_app.register_blueprint(

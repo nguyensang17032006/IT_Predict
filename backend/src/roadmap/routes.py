@@ -1,7 +1,7 @@
 import os, io, csv, threading, uuid, copy
 from pathlib import Path
 from flask import Blueprint, request, jsonify
-from .engine import ROOT, gap, detect, skills, load_resources, curriculum_plan
+from .engine import ROOT, gap, detect, skills, load_resources, curriculum_plan, curriculum_topics, order, reschedule
 
 
 def create_roadmap_routes(jobs_path):
@@ -47,9 +47,29 @@ def create_roadmap_routes(jobs_path):
         with task_lock:
             item=tasks.get(task_id)
             return jsonify(copy.deepcopy(item)) if item else (jsonify(error='Không tìm thấy phiên tạo lộ trình'),404)
+    def selection_scope(p):
+        g=gap(job(p.get('url')),p['known'])
+        known=skills(p['known'])
+        requested=p.get('selected_skills',g['missing'])
+        if not isinstance(requested,list) or any(not isinstance(s,str) or s not in g['required'] for s in requested):
+            raise ValueError('Invalid selected skills')
+        target=set(requested);known-=target
+        return g,known,target
+    @bp.post('/topics')
+    def topics():
+        p=body();g,known,target=selection_scope(p)
+        from .on_demand import replenish_curriculum
+        replenish_curriculum(target,known)
+        return jsonify(skills=[dict(skill=s,topics=[dict(id=s+':'+t['topic_id'],chapter=t['chapter'],topic=t['topic_name']) for t in curriculum_topics(s)]) for s in order(target,known)])
     @bp.post('/generate')
     def generate():
-        p=body();g=gap(job(p.get('url')),p['known']); known=skills(p['known']); target=set(g['missing'])
+        p=body();g,known,target=selection_scope(p)
+        selected=p.get('selected_topic_ids')
+        if selected is not None:
+            if not isinstance(selected,list) or not selected or any(not isinstance(x,str) for x in selected):raise ValueError('Chọn ít nhất một bài học')
+            valid={s+':'+t['topic_id'] for s in order(target,known) for t in curriculum_topics(s)}
+            if not set(selected)<=valid:raise ValueError('Danh sách bài học đã thay đổi, vui lòng chọn lại')
+            selected=set(selected)
         if not target:return jsonify(phases=[],unplanned=[],total_hours=0,budget_hours=0,note='Không có kỹ năng thiếu được nhận diện.',generator='deterministic')
         path=os.getenv('ROADMAP_ARTICLE_STATE_PATH',str(ROOT/'learning_data/processed/articles/state.json'))
         prefs=p.get('preferences') or {}
@@ -69,7 +89,7 @@ def create_roadmap_routes(jobs_path):
                 from .on_demand import replenish_curriculum, replenish_content
                 progress("Đang kiểm tra chương trình học")
                 replenish_curriculum(target,known)
-                plan=curriculum_plan(target,known,prefs,[],{})
+                plan=curriculum_plan(target,known,prefs,[],{},selected)
                 rows=load_resources(path)
                 result=attach(plan,rows)
                 rows,changed=replenish_content(path,result,rows,progress)
@@ -78,6 +98,7 @@ def create_roadmap_routes(jobs_path):
                     result=attach(result,rows)
                 progress('Đang phân tích bằng LLM')
                 result=enrich(result,target_role=g.get('title'),known=known,rows=rows,progress=progress)
+                result=reschedule(result)
                 for w in result['schedule']:
                     for l in w['lessons']:l.pop('retrieved_knowledge',None)
                 with task_lock:tasks[task_id].update(result=result,done=True,progress='Hoàn tất')

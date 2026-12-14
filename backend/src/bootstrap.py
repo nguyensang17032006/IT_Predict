@@ -23,6 +23,8 @@ def create_app(model_path=None, jobs_path=None):
     def roadmap_upload_limit():
         if request.path in ('/api/roadmap/cv', '/api/cv/parse'):
             request.max_content_length = 6 * 1024 * 1024
+        elif request.path == '/api/roadmap/generate':
+            request.max_content_length = 1024 * 1024
     @app.errorhandler(413)
     def payload_too_large(exc):
         from flask import jsonify

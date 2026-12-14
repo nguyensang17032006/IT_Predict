@@ -89,13 +89,15 @@ def practice_minutes(topic):
     if re.search(r'install|setup|variable|syntax|data type|configuration',t):return 10
     return 15
 
-def curriculum_plan(target,known,prefs,rows,mapping=None):
+def curriculum_plan(target,known,prefs,rows,mapping=None,selected=None):
     budget,lang,_,_,weekly,requested=preferences(prefs)
     ordered=order(target,known); slots=[]; phases=[]; used=set(); blocked=set(); daily=prefs['hours']*60; capacity=int(weekly*60)
     for skill in ordered:
-        topics=curriculum_topics(skill); requires=KB.get(skill,{}).get('requires',[])
+        topics=curriculum_topics(skill); topics=[t for t in topics if selected is None or skill+':'+t['topic_id'] in selected]; requires=KB.get(skill,{}).get('requires',[])
         phase=dict(skill=skill,status='unplanned',hours=0,resources=[],practice_hours=0,requires=requires,topics=[t['topic_name'] for t in topics],uncovered_topics=[],deferred_topics=[],reason='curriculum_unavailable')
         phases.append(phase)
+        if not topics and selected is not None and curriculum_topics(skill):
+            phase.update(status='skipped',reason='user_selection');continue
         if not topics or blocked.intersection(requires):
             blocked.add(skill)
             if topics:phase['reason']='prerequisite_unavailable'
@@ -116,7 +118,7 @@ def curriculum_plan(target,known,prefs,rows,mapping=None):
         own=[l for w in slots for l in w['lessons'] if l['skill']==skill];phase['hours']=sum(l['minutes'] for l in own)/60;phase['practice_hours']=sum(round(l['practice_hours']*60) for l in own)/60
     for w in slots:w['hours']=w['minutes']/60
     total=sum(w['minutes'] for w in slots)/60;weeks=len(slots)
-    result=dict(schema_version=3,phases=phases,schedule=slots,total_hours=total,budget_hours=budget,weekly_hours=weekly,weeks=weeks,requested_weeks=requested,additional_weeks=max(0,weeks-requested),daily_hours=prefs['hours'],days_per_week=prefs['days'],unplanned=[p['skill'] for p in phases if p['status']!='planned'],generator='curriculum')
+    result=dict(schema_version=3,phases=phases,schedule=slots,total_hours=total,budget_hours=budget,weekly_hours=weekly,weeks=weeks,requested_weeks=requested,additional_weeks=max(0,weeks-requested),daily_hours=prefs['hours'],days_per_week=prefs['days'],unplanned=[p['skill'] for p in phases if p['status']=='unplanned'],generator='curriculum')
     validate_curriculum(result,ordered,rows);return result
 
 def validate_curriculum(result,ordered,rows):
@@ -131,7 +133,7 @@ def validate_curriculum(result,ordered,rows):
         if r:
             original=allowed[r['resource_id']]
             if r['url']!=original['url']:raise ValueError('Invalid resource URL')
-    if seen!=[s for s in ordered if s not in result['unplanned']]:raise ValueError('Skill order')
+    if seen!=[p['skill'] for p in result['phases'] if p['status']=='planned']:raise ValueError('Skill order')
     return True
 
 
@@ -216,3 +218,43 @@ def mapped_article(skill,topic,rows,lang,mapping):
         for r in rows:
             if r['resource_id']==entry['resource_id'] and str(r.get('version'))==entry['article_version'] and r.get('status')=='active' and article_match(skill,topic['topic_name'],[r],lang):return r
     return article_match(skill,topic['topic_name'],[r for r in rows if r.get('status')=='active'],lang)
+
+def reschedule(plan):
+    """Pack ordered topics into daily sessions without reducing estimated time."""
+    lessons=[l for w in plan['schedule'] for l in w['lessons']]
+    daily=round(plan['daily_hours']*60)
+    days_per_week=plan['days_per_week']
+    slots=[]
+    def new_day():
+        if not slots or len(slots[-1]['days'])>=days_per_week:
+            slots.append(dict(week=len(slots)+1,minutes=0,lessons=[],days=[]))
+        w=slots[-1]
+        w['days'].append(dict(day=len(w['days'])+1,minutes=0,sessions=[]))
+        return w,w['days'][-1]
+    for l in lessons:
+        remaining=l['minutes']
+        theory=l.get('theory_minutes',remaining-round(l['practice_hours']*60))
+        offset=0
+        while remaining:
+            if not slots or slots[-1]['days'][-1]['minutes']==daily:
+                w,d=new_day()
+            else:
+                w=slots[-1];d=w['days'][-1]
+            take=min(remaining,daily-d['minutes'])
+            study=min(theory,take)
+            d['sessions'].append(dict(lesson_id=l['id'],minutes=take,
+                theory_minutes=study,practice_minutes=take-study,
+                offset_minutes=offset,final=take==remaining))
+            theory-=study;remaining-=take;offset+=take
+            d['minutes']+=take;w['minutes']+=take
+        w['lessons'].append(l)
+    for w in slots:
+        w['hours']=w['minutes']/60
+        for d in w['days']:d['hours']=d['minutes']/60
+    for p in plan['phases']:
+        own=[l for l in lessons if l['skill']==p['skill']]
+        p['hours']=sum(l['minutes'] for l in own)/60
+        p['practice_hours']=sum(l['practice_hours'] for l in own)
+    plan.update(schedule=slots,total_hours=sum(l['minutes'] for l in lessons)/60,
+        weeks=len(slots),additional_weeks=max(0,len(slots)-plan['requested_weeks']))
+    return plan
